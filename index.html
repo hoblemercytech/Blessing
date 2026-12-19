@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04291e">
+<title>Christmas Blessing | Spin & Win</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --green: #073b2b;
+  --green-dark: #04291e;
+  --green-light: #10543e;
+  --red: #941e2b;
+  --red-dark: #70131e;
+  --gold: #d6b66d;
+  --gold-light: #f2dfa9;
+  --gold-deep: #98712d;
+  --cream: #faf8f2;
+  --text: #17251e;
+  --muted: #7d887f;
+  --white: #fff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.wrap { width: 100%; max-width: 1080px; margin: auto; padding: 0 20px; }
+
+/* ---------- TOP BAR ---------- */
+.topbar {
+  background: var(--green-dark);
+  color: var(--gold-light);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 9px 12px;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(4,41,30,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(214,182,109,.18);
+}
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+.brand-mark {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
+  color: var(--green-dark);
+  font-size: 17px;
+}
+.nav-links { display: flex; gap: 26px; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,.78);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta {
+  background: linear-gradient(120deg, var(--gold-light), var(--gold));
+  color: var(--green-dark) !important;
+  padding: 9px 18px;
+  border-radius: 40px;
+  font-weight: 800 !important;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  color: white;
+  text-align: center;
+  padding: 80px 20px 130px;
+  overflow: hidden;
+  isolation: isolate;
+  /* IMAGE SLOT 1: images/hero-christmas.jpg (falls back to gradient) */
+  
+  background:
+    linear-gradient(180deg, rgba(4,41,30,.78), rgba(4,41,30,.92)),
+    url('christmas-gifts.png') center/cover no-repeat,
+    radial-gradient(circle at 50% 0%, rgba(214,182,109,.18), transparent 50%),
+    linear-gradient(145deg, #04291e, #073b2b 55%, #10513b);
+}
+#snow {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(214,182,109,.5);
+  color: var(--gold-light);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(214,182,109,.08);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 8vw, 74px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin: 26px auto 18px;
+  max-width: 760px;
+}
+.hero h1 span {
+  background: linear-gradient(120deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  color: rgba(255,255,255,.78);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+.hero-btn {
+  display: inline-block;
+  background: linear-gradient(120deg, #a52632, #761522);
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 18px 38px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 10px 28px rgba(0,0,0,.3);
+  transition: transform .2s;
+}
+.hero-btn:hover { transform: translateY(-3px); }
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+.hero-stats div { text-align: center; }
+.hero-stats strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--gold-light);
+}
+.hero-stats small {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+}
+.hero-wave {
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 1;
+}
+
+/* ---------- GAME ---------- */
+.game-section { margin-top: -80px; position: relative; z-index: 5; padding-bottom: 30px; }
+.game-card {
+  max-width: 520px;
+  margin: auto;
+  background: white;
+  border-radius: 30px;
+  padding: 34px 22px 30px;
+  border: 1px solid rgba(214,182,109,.35);
+  box-shadow: 0 30px 70px rgba(4,41,30,.16), 0 2px 8px rgba(4,41,30,.05);
+  position: relative;
+}
+.game-card::before {
+  content: "";
+  position: absolute; inset: 7px;
+  border: 1px solid rgba(214,182,109,.3);
+  border-radius: 24px;
+  pointer-events: none;
+}
+.eyebrow {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  text-align: center;
+  color: var(--green-dark);
+  margin-top: 8px;
+}
+.section-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.balance {
+  background:
+    radial-gradient(circle at top right, rgba(255,255,255,.85), transparent 55%),
+    linear-gradient(135deg, #f8efd9, #fffaf0);
+  border: 1px solid #eadcb9;
+  border-radius: 20px;
+  padding: 24px 15px;
+  text-align: center;
+  margin: 26px 0;
+  position: relative;
+  overflow: hidden;
+}
+.balance::after {
+  content: "✦";
+  position: absolute; right: 18px; top: 10px;
+  font-size: 30px;
+  color: rgba(173,135,53,.16);
+}
+.balance small {
+  color: #92733b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.balance h2 {
+  color: var(--gold-deep);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 11vw, 48px);
+  margin-top: 8px;
+  font-weight: 800;
+  transition: transform .3s;
+}
+.balance h2.pop { transform: scale(1.12); }
+.balance p { color: #a18d65; font-size: 11px; margin-top: 6px; }
+
+.spins { display: flex; justify-content: center; gap: 14px; margin: 18px 0 30px; }
+.spin-dot {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: #f2f5f2;
+  color: #a0aaa2;
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid #e4eae5;
+  transition: all .3s;
+}
+.spin-dot.used {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  box-shadow: 0 4px 12px rgba(7,59,43,.25);
+  transform: scale(1.06);
+}
+
+/* WHEEL */
+.wheel-wrap {
+  width: min(310px, 80vw);
+  height: min(310px, 80vw);
+  margin: 0 auto 30px;
+  position: relative;
+}
+.wheel-ring {
+  position: absolute; inset: -14px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f2dfa9, #b08a3a 60%, #e2c77e);
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
+}
+.wheel-ring::after {
+  content: "";
+  position: absolute; inset: 4px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#fff6d6 0 3deg, transparent 3deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%);
+  mask: radial-gradient(circle, transparent 66%, #000 67%);
+  opacity: .9;
+}
+.pointer {
+  position: absolute;
+  z-index: 6;
+  top: -26px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 17px solid transparent;
+  border-right: 17px solid transparent;
+  border-top: 34px solid var(--red);
+  filter: drop-shadow(0 4px 3px rgba(0,0,0,.35));
+}
+.pointer::after {
+  content: "";
+  position: absolute;
+  left: -6px; top: -32px;
+  width: 12px; height: 12px;
+  background: var(--gold-light);
+  border-radius: 50%;
+}
+.wheel {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 6px solid #fff3cc;
+  background: conic-gradient(
+    #941e2b 0deg 45deg,
+    #0b5039 45deg 90deg,
+    #c29b4b 90deg 135deg,
+    #941e2b 135deg 180deg,
+    #0b5039 180deg 225deg,
+    #c29b4b 225deg 270deg,
+    #941e2b 270deg 315deg,
+    #0b5039 315deg 360deg
+  );
+  transition: transform 4s cubic-bezier(.12,.75,.15,1);
+  box-shadow: inset 0 0 28px rgba(0,0,0,.25);
+  z-index: 2;
+}
+.wheel-label {
+  position: absolute;
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
+  width: 64px;
+  text-align: center;
+  left: 50%; top: 50%;
+  text-shadow: 0 2px 4px rgba(0,0,0,.35);
+}
+.wheel-label:nth-child(1) { transform: translate(-50%,-50%) rotate(22.5deg)  translateY(-108px); }
+.wheel-label:nth-child(2) { transform: translate(-50%,-50%) rotate(67.5deg)  translateY(-108px); }
+.wheel-label:nth-child(3) { transform: translate(-50%,-50%) rotate(112.5deg) translateY(-108px); }
+.wheel-label:nth-child(4) { transform: translate(-50%,-50%) rotate(157.5deg) translateY(-108px); }
+.wheel-label:nth-child(5) { transform: translate(-50%,-50%) rotate(202.5deg) translateY(-108px); }
+.wheel-label:nth-child(6) { transform: translate(-50%,-50%) rotate(247.5deg) translateY(-108px); }
+.wheel-label:nth-child(7) { transform: translate(-50%,-50%) rotate(292.5deg) translateY(-108px); }
+.wheel-label:nth-child(8) { transform: translate(-50%,-50%) rotate(337.5deg) translateY(-108px); }
+
+.wheel-center {
+  position: absolute;
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fffdf6, #f4e9c9);
+  border: 5px solid #e2c77e;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  display: grid; place-items: center;
+  font-size: 28px;
+  z-index: 3;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+
+.spin-button {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: auto;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50px;
+  padding: 19px;
+  background: linear-gradient(120deg, #a52632, #761522);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(133,22,35,.26), inset 0 1px 0 rgba(255,255,255,.2);
+  transition: transform .2s, box-shadow .2s;
+}
+.spin-button:hover:not(:disabled) { transform: translateY(-2px); }
+.spin-button:active { transform: scale(.97); }
+.spin-button:disabled { opacity: .5; cursor: not-allowed; }
+
+.result {
+  display: none;
+  background: linear-gradient(145deg, #f1f8f2, #fff);
+  border: 1px solid #d6e8d9;
+  padding: 22px 15px;
+  border-radius: 18px;
+  text-align: center;
+  margin-top: 24px;
+  animation: reveal .45s ease;
+}
+.result h3 {
+  color: var(--green);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.result strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: #a47b30;
+}
+.result p { font-size: 12px; color: #65766a; margin-top: 9px; line-height: 1.6; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.info { text-align: center; font-size: 12px; color: #929c94; line-height: 1.8; margin-top: 18px; }
+
+/* ---------- SECTIONS ---------- */
+section.block { padding: 70px 0 20px; }
+.block-head { text-align: center; margin-bottom: 38px; }
+.block-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 40px);
+  color: var(--green-dark);
+  margin-top: 10px;
+}
+.block-head p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.step {
+  background: white;
+  border: 1px solid rgba(19,55,38,.07);
+  border-radius: 22px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(18,45,30,.04);
+}
+.step-num {
+  width: 52px; height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--green-light), var(--green-dark));
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.step h3 { font-size: 17px; color: var(--green-dark); margin-bottom: 8px; }
+.step p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* IMAGE FEATURE CARDS */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.feature {
+  position: relative;
+  min-height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  padding: 26px;
+  box-shadow: 0 16px 36px rgba(4,41,30,.14);
+}
+.feature::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 25%, rgba(4,41,30,.92));
+}
+.feature > div { position: relative; }
+.feature h3 { font-family: 'Playfair Display', serif; font-size: 23px; }
+.feature p { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 6px; line-height: 1.6; }
+/* IMAGE SLOTS 2-4 (fall back to gradients) */
+.f1 { background: url('christmas-gift.png') center/cover, linear-gradient(145deg, #941e2b, #4d0c15); }
+.f2 { background: url('christmas-gifts.png') center/cover, linear-gradient(145deg, #10543e, #04291e); }
+.f3 { background: url('christmas-family.png') center/cover, linear-gradient(145deg, #c29b4b, #6e5220); }
+
+.prizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px; }
+.prize {
+  background: white;
+  border: 1px solid #eadcb9;
+  border-radius: 18px;
+  padding: 22px 10px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--gold-deep);
+  box-shadow: 0 8px 20px rgba(152,113,45,.07);
+}
+
+.faq { max-width: 720px; margin: auto; }
+details {
+  background: white;
+  border: 1px solid rgba(19,55,38,.08);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--green-dark); }
+details p { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  margin-top: 80px;
+  background: var(--green-dark);
+  color: rgba(255,255,255,.65);
+  text-align: center;
+  padding: 50px 20px 36px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.footer .brand { justify-content: center; margin-bottom: 14px; }
+.footer small { display: block; max-width: 560px; margin: 14px auto 0; font-size: 11px; opacity: .7; }
+
+@media (max-width: 720px) {
+  .nav-links a:not(.nav-cta) { display: none; }
+  .hero { padding: 60px 20px 120px; }
+  .hero-stats { gap: 24px; }
+}
+@media (max-width: 350px) {
+  .wheel-label { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+[hidden]{display:none!important}
+.demo-note{font-size:11px;color:#a18d65;margin-top:6px}
+.withdraw-btn{display:block;margin:16px auto 0;padding:14px 28px;border:0;border-radius:50px;
+  background:linear-gradient(120deg,#0b5039,#073b2b);color:#f2dfa9;font:800 13px 'DM Sans',sans-serif;
+  letter-spacing:1.2px;cursor:pointer;box-shadow:0 8px 18px rgba(7,59,43,.28);animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 8px 26px rgba(214,182,109,.65)}}
+
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,41,30,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{position:relative;background:#fff;width:100%;max-width:440px;max-height:92vh;overflow:auto;
+  border-radius:26px;padding:30px 22px 24px;border:1px solid rgba(214,182,109,.5);
+  box-shadow:0 30px 80px rgba(0,0,0,.4);animation:reveal .35s ease}
+.modal-x{position:absolute;top:12px;right:14px;border:0;background:#f2f5f2;width:32px;height:32px;
+  border-radius:50%;font-size:20px;cursor:pointer;color:#555}
+.modal-dots{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.modal-dots i{width:30px;height:5px;border-radius:5px;background:#e4eae5}
+.modal-dots i.on{background:#98712d}
+.demo-tag{text-align:center;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:#98712d;background:#f8efd9;border-radius:20px;padding:6px;margin-bottom:16px}
+.modal h3{font-family:'Playfair Display',serif;font-size:23px;color:#04291e;text-align:center;margin-bottom:6px}
+.modal .sub{font-size:12px;color:#7d887f;text-align:center;margin-bottom:16px;line-height:1.6}
+.modal label{display:block;font-size:12px;font-weight:700;color:#17251e;margin-bottom:12px}
+.modal input[type=text],.modal input[type=email],.modal input[type=number],.modal textarea{
+  display:block;width:100%;margin-top:6px;padding:13px 14px;border:1px solid #e0e6e1; font-size: 16px; border-radius:12px;
+  font:500 14px 'DM Sans',sans-serif;background:#fafcfa}
+  .sub input{
+    font-size: 16px;
+  }
+.modal textarea{min-height:76px; font-size: 16px; resize:vertical}
+.modal input:focus,.modal textarea:focus{outline:2px solid #d6b66d;border-color:transparent}
+.mbtn{width:100%;margin-top:6px;padding:16px;border:0;border-radius:50px;cursor:pointer;
+  background:linear-gradient(120deg,#a52632,#761522);color:#fff;font:800 13px 'DM Sans',sans-serif;letter-spacing:1.2px}
+.mbtn.ghost{background:#f2f5f2;color:#17251e;margin-top:10px}
+.methods{display:grid;gap:10px;margin-bottom:14px}
+.method input{ font-size: 16px; position:absolute;opacity:0}
+.method span{display:flex; align-items: center; gap: 12px; padding:15px 16px;border:1.5px solid #e0e6e1;border-radius:14px;font-weight:700;
+  font-size:14px;cursor:pointer;transition:.2s}
+  .method img {
+  
+  width: 25px;
+  
+  height: 25px;
+  
+  object-fit: contain;
+  
+  flex-shrink: 0;
+  
+}
+  .method svg{width:24px;height:24px;flex:none;fill:none;stroke:#98712d;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.method input:checked+span{border-color:#98712d;background:#fff8e6;box-shadow:0 4px 12px rgba(152,113,45,.15)}
+.avail{text-align:center;font-size:13px;color:#98712d;font-weight:800;margin-bottom:12px}
+.merr{color:#b5222b;font-size:12px;text-align:center;min-height:16px;margin-top:10px}
+.spinner{width:54px;height:54px;border:5px solid #f2dfa9;border-top-color:#941e2b;border-radius:50%;
+  margin:30px auto 18px;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hint{font-size:11px;text-align:center;color:#98712d;background:#f8efd9;padding:8px;border-radius:10px;margin-bottom:12px}
+.done-ic{font-size:54px;text-align:center}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">🎄 Merry Christmas & New Year· Season of Giving 2026 🎄</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="brand-mark">✦</span> Christmas Blessing</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#faq">FAQ</a>
+      <a href="#play" class="nav-cta">Play Now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="snow"></canvas>
+  <span class="hero-badge">✦ Official Christmas Giveaway ✦</span>
+  <h1>Share the Joy.<br><span>Feel the Blessing.</span></h1>
+  <p>Celebrate the season with our Christmas spin game. Three chances to spin and discover your festive rewards.</p>
+  <a href="#play" class="hero-btn">🎁 Spin &amp; Win Now</a>
+
+  <div class="hero-stats">
+    <div><strong>3</strong><small>Spins</small></div>
+    <div><strong>$750</strong><small>Top Prize</small></div>
+    <div><strong>8</strong><small>Prizes</small></div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,35 L1440,60 L0,60 Z" fill="#faf8f2"/>
+  </svg>
+</header>
+
+<main>
+
+  <section class="game-section" id="play">
+    <div class="wrap">
+      <div class="game-card">
+
+        <div class="eyebrow">✦ Christmas Spin ✦</div>
+        <h2 class="section-title">Spin the Wheel</h2>
+        <p class="section-subtitle">You have three chances to play</p>
+
+        <div class="balance">
+          <small>Your Christmas balance</small>
+          <h2 id="balance">$0.00</h2>
+          <p>Every win is added to your balance</p>
+<button class="withdraw-btn" id="withdrawBtn" onclick="openModal()" hidden>💸 WITHDRAW</button>
+        </div>
+
+        <div class="spins">
+          <div class="spin-dot" id="dot1">1</div>
+          <div class="spin-dot" id="dot2">2</div>
+          <div class="spin-dot" id="dot3">3</div>
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="wheel-ring"></div>
+          <div class="pointer"></div>
+
+          <div class="wheel" id="wheel">
+            <span class="wheel-label">$50</span>
+            <span class="wheel-label">$100</span>
+            <span class="wheel-label">$200</span>
+            <span class="wheel-label">$500</span>
+            <span class="wheel-label">$150</span>
+            <span class="wheel-label">$300</span>
+            <span class="wheel-label">$250</span>
+            <span class="wheel-label">$750</span>
+            <div class="wheel-center">🎁</div>
+          </div>
+        </div>
+
+        <button class="spin-button" id="spinButton" onclick="spinWheel()">🎄 SPIN THE WHEEL</button>
+
+        <div class="result" id="result">
+          <h3>🎉 Congratulations!</h3>
+          <strong id="winAmount">+$0.00</strong>
+          <p>Your win has been added to your balance!</p>
+        </div>
+
+        <p class="info" id="spinInfo">Spin the wheel and discover your Christmas blessing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow">Simple &amp; Festive</div>
+        <h2>How It Works</h2>
+        <p>Three easy steps to your Christmas blessing</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Tap Spin</h3><p>Press the spin button and watch the wheel turn.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Win a Prize</h3><p>The wheel lands on one of eight festive rewards.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Build Your Total</h3><p>Every win is added to your balance across all three spins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow">The Season</div>
+        <h2>A Little Christmas Magic</h2>
+        <p>Enjoy three festive chances and celebrate the season</p>
+      </div>
+      <div class="features">
+        <div class="feature f1"><div><h3>Gifts for All</h3><p>Unwrap the joy of giving this Christmas.</p></div></div>
+        <div class="feature f2"><div><h3>Festive Cheer</h3><p>Light up the season with warmth and wonder.</p></div></div>
+        <div class="feature f3"><div><h3>Family &amp; Love</h3><p>Because Christmas is best shared together.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="prizes">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow">What You Can Win</div>
+        <h2>Festive Prizes</h2>
+      </div>
+      <div class="prizes">
+        <div class="prize">$50</div><div class="prize">$100</div><div class="prize">$150</div><div class="prize">$200</div>
+        <div class="prize">$250</div><div class="prize">$300</div><div class="prize">$500</div><div class="prize">$750</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow">Questions</div>
+        <h2>Frequently Asked</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How many times can I spin?</summary><p>You get three spins. Each prize is added to your balance.</p></details>
+        <details><summary>How is my total calculated?</summary><p>Every win is added to your previous balance. For example, $100 plus $300 gives $400.</p></details>
+        <details><summary>Can I play again?</summary><p>After your third spin the game is complete.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a href="#top" class="brand"><span class="brand-mark">✦</span> Christmas Blessing</a>
+  <div>© 2026 Christmas Blessing. Made with ❤️ for the season.</div>
+
+</footer>
+
+<div class="modal" id="wModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="modal-dots" id="mDots"><i></i><i></i><i></i><i></i></div>
+    
+    <form class="wstep" data-step="details" onsubmit="submitDetails(event)">
+      <h3>Your details</h3>
+      <p class="sub">Tell us who you are and what the blessing is for.</p>
+      <label>Nickname<input type="text" id="fName" required maxlength="40" autocomplete="nickname" style="font-size: 16px;"></label>
+      <label>Email<input type="email" id="fEmail" required maxlength="80" autocomplete="email" style="font-size: 16px;"></label>
+      <label>What will you use your blessing for?<textarea id="fPurpose" required maxlength="200" style="font-size: 16px;"></textarea></label>
+      <button class="mbtn">CONTINUE</button>
+    </form>
+    
+    <form class="wstep" data-step="method" onsubmit="submitMethod(event)" hidden>
+      <h3>Payment method</h3>
+      <p class="sub">Choose how you'd like to be paid.</p>
+  
+<div class="methods">
+  <label class="method">
+    <input type="radio" name="method" value="Cash App" required>
+    <span>
+      <img src="https://cdn.simpleicons.org/cashapp/00C244" alt="Cash App">
+      Cash App
+    </span>
+  </label>
+
+  <label class="method">
+    <input type="radio" name="method" value="PayPal">
+    <span>
+      <img src="https://cdn.simpleicons.org/paypal/003087" alt="PayPal">
+      PayPal
+    </span>
+  </label>
+
+  <label class="method">
+    <input type="radio" name="method" value="Zelle">
+    <span>
+      <img src="https://cdn.simpleicons.org/zelle/6D1ED4" alt="Zelle">
+      Zelle
+    </span>
+  </label>
+
+  <label class="method">
+    <input type="radio" name="method" value="Venmo">
+    <span>
+      <img src="https://cdn.simpleicons.org/venmo/008CFF" alt="Venmo">
+      Venmo
+    </span>
+  </label>
+
+  <label class="method">
+    <input type="radio" name="method" value="Apple Pay">
+    <span>
+      <img src="https://cdn.simpleicons.org/applepay/000000" alt="Apple Pay">
+      Apple Pay
+    </span>
+  </label>
+</div>
+
+      <button class="mbtn">CONTINUE</button>
+      <button type="button" class="mbtn ghost" onclick="goStep('details')">BACK</button>
+    </form>
+    
+    <form class="wstep" data-step="amount" onsubmit="submitAmount(event)" hidden>
+      <h3>Withdraw amount</h3>
+      <p class="avail" id="availTxt"></p>
+      <label>Amount in $ (minimum $50)
+        <input style="font-size: 16px;" type="number" id="fAmount" min="50" step="0.01" inputmode="decimal" required>
+      </label>
+      <button type="button" class="mbtn ghost" style="margin-top:0;margin-bottom:10px" onclick="withdrawAll()">WITHDRAW ALL</button>
+      <button class="mbtn">WITHDRAW</button>
+      <button type="button" class="mbtn ghost" onclick="goStep('method')">BACK</button>
+    </form>
+    
+    <div class="wstep" data-step="loading" hidden>
+      <div class="spinner"></div>
+      <h3>Processing your Blessing...</h3>
+      <p class="sub">Please wait a moment.</p>
+    </div>
+    
+    <form class="wstep" data-step="token" onsubmit="submitToken(event)" hidden>
+      <h3>Enter token</h3>
+      <p class="sub" id="tokenSub"></p>
+      <label>Token number<input style="font-size: 16px;" type="text" id="fToken" required autocapitalize="characters" autocomplete="off"></label>
+      <button class="mbtn">COMPLETE TRANSACTION</button>
+    </form>
+    
+    <div class="wstep" data-step="done" hidden>
+      <div class="done-ic">✅</div>
+      <h3>Transaction complete</h3>
+      <p class="sub" id="doneTxt"></p>
+      <button class="mbtn" onclick="closeModal()">DONE</button>
+    </div>
+    
+    <p class="merr" id="mErr"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+
+<script>
+/* ---------- GAME ---------- */
+let spins = 0;
+let totalCents = 0;
+let rotation = 0;
+let isSpinning = false;
+
+
+let audioCtx;
+let tickTimer;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function beep(freq, start, dur, type = "sine", vol = 0.15) {
+  const ctx = getCtx();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  const t = ctx.currentTime + start;
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g);
+  g.connect(ctx.destination);
+  o.start(t);
+  o.stop(t + dur + 0.05);
+}
+
+// Ticking that slows down like the wheel
+function startTicks() {
+  let elapsed = 0, gap = 60;
+  function tick() {
+    beep(900, 0, 0.04, "square", 0.05);
+    elapsed += gap;
+    gap *= 1.07;
+    if (elapsed < 3800) tickTimer = setTimeout(tick, gap);
+  }
+  tick();
+}
+
+function playWin() {
+  [523, 659, 784, 1047].forEach((f, i) => beep(f, i * 0.12, 0.25, "triangle", 0.18));
+}
+
+function playFanfare() {
+  [523, 659, 784, 1047, 1319].forEach((f, i) => beep(f, i * 0.13, 0.3, "triangle", 0.2));
+  [523, 659, 784, 1047].forEach(f => beep(f, 0.8, 0.9, "sine", 0.12));
+}
+
+
+const prizes = [50, 100, 200, 500, 150, 300, 250, 750];
+
+function formatMoney(cents) {
+  return "$" + (cents / 100).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function spinWheel() {
+  if (spins >= 3 || isSpinning) return;
+  isSpinning = true;
+
+  const button = document.getElementById("spinButton");
+  const wheel = document.getElementById("wheel");
+  const result = document.getElementById("result");
+
+  button.disabled = true;
+  button.textContent = "SPINNING...";
+  result.style.display = "none";
+  
+  getCtx();
+startTicks();
+
+  const prizeIndex = Math.floor(Math.random() * prizes.length);
+  const prize = prizes[prizeIndex];
+  const segmentAngle = 360 / prizes.length;
+
+  const offset = (Math.random() * 24) - 12;
+  const targetAngle = 360 - (prizeIndex * segmentAngle + segmentAngle / 2) + offset;
+
+  rotation = rotation - (rotation % 360) + 1800 + targetAngle;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    clearTimeout(tickTimer);
+    const wonCents = prize * 100;
+    totalCents += wonCents;
+    spins++;
+
+    const bal = document.getElementById("balance");
+    bal.textContent = formatMoney(totalCents);
+    bal.classList.add("pop");
+    setTimeout(() => bal.classList.remove("pop"), 300);
+
+    document.getElementById("winAmount").textContent = "+" + formatMoney(wonCents);
+    document.getElementById("dot" + spins).classList.add("used");
+    result.style.display = "block";
+    isSpinning = false;
+
+    if (spins === 3) {
+      button.disabled = true;
+      button.textContent = "ALL 3 SPINS COMPLETED";
+      document.getElementById("spinInfo").textContent = "🎄 You've completed your Christmas game!";
+
+      result.innerHTML = `
+        <h3>🎉 Merry Christmas!</h3>
+        <strong>${formatMoney(totalCents)}</strong>
+        <p>Your total winnings from 3 spins!</p>
+        <p>Thank you for playing Christmas Blessing.</p>
+      `;
+      result.style.display = "block";
+playFanfare();
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 180, spread: 110, origin: { y: 0.6 } });
+        setTimeout(() => confetti({ particleCount: 100, spread: 140, origin: { y: 0.7 } }), 700);
+      }
+    } else {
+      playWin();
+      button.disabled = false;
+      button.textContent = "🎄 SPIN AGAIN";
+      document.getElementById("spinInfo").textContent = spins + " of 3 spins completed.";
+    }
+  }, 4100);
+}
+
+/* ---------- SNOW ---------- */
+(function () {
+  const c = document.getElementById("snow");
+  const ctx = c.getContext("2d");
+  let w, h, flakes = [];
+
+  function resize() {
+    w = c.width = c.offsetWidth;
+    h = c.height = c.offsetHeight;
+    flakes = Array.from({ length: Math.round(w / 14) }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.4 + .6,
+      s: Math.random() * .7 + .3,
+      d: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    flakes.forEach(f => {
+      f.y += f.s;
+      f.d += .01;
+      f.x += Math.sin(f.d) * .4;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
+})();
+</script>
+
+</body>
+</html>

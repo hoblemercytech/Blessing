@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin | Christmas Blessing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f4f1ea;color:#17251e;padding:20px}
+.wrap{max-width:1100px;margin:auto}
+h1{color:#073b2b;font-size:22px;margin-bottom:16px}
+.login{max-width:340px;margin:12vh auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{padding:11px 18px;border:0;border-radius:10px;background:#073b2b;color:#f2dfa9;font-weight:700;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:14px;padding:16px}
+.stat small{color:#7d887f;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.stat b{display:block;font-size:24px;margin-top:4px;color:#98712d}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:160px;margin:0}
+.tab.off{background:#e4e0d4;color:#444}
+.tbl{background:#fff;border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid #f0ede4}
+th{background:#faf8f2;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#7d887f}
+.pill{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.completed{background:#e0f3e5;color:#1c6b34}.pending{background:#fff1cf;color:#8a6200}
+.err{color:#b5222b;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <h1>Admin login</h1>
+  <input id="em" type="email" placeholder="Email">
+  <input id="pw" type="password" placeholder="Password">
+  <button onclick="signIn()" style="width:100%;margin-top:6px">Sign in</button>
+  <p class="err" id="lerr"></p>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1>🎄 Christmas Blessing Admin</h1>
+    <button onclick="signOut()">Sign out</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <button class="tab" id="tP" onclick="tab('players')">Players</button>
+    <button class="tab off" id="tW" onclick="tab('tx')">Transactions</button>
+    <input id="q" placeholder="Search name or email..." oninput="draw()">
+    <button onclick="load()">Refresh</button>
+  </div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const db = supabase.createClient("https://iizllrqctsfcfsucobvq.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlpemxscnFjdHNmY2ZzdWNvYnZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExNDk0MDksImV4cCI6MjA4NjcyNTQwOX0.5mRiSpzZVnlO-TboPuHyZ7eQUp0Vyg_zxwQrBjuWXZg");
+const $ = id => document.getElementById(id);
+const fmt = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+const dt = s => s ? new Date(s).toLocaleString() : "-";
+const esc = s => String(s ?? "-").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let players = [], txs = [], view = "players";
+
+async function signIn() {
+  $("lerr").textContent = "";
+  const { error } = await db.auth.signInWithPassword({ email: $("em").value, password: $("pw").value });
+  if (error) return $("lerr").textContent = error.message;
+  start();
+}
+async function signOut() { await db.auth.signOut(); location.reload(); }
+
+async function start() {
+  const { data: ok } = await db.rpc("is_admin");
+  if (!ok) { $("lerr").textContent = "This account is not an admin."; await db.auth.signOut(); return; }
+  $("login").hidden = true; $("app").hidden = false;
+  load();
+}
+
+async function load() {
+  const [p, w] = await Promise.all([db.rpc("admin_players"), db.rpc("admin_withdrawals")]);
+  players = p.data || []; txs = w.data || [];
+  const done = txs.filter(t => t.status === "completed");
+  $("stats").innerHTML = [
+    ["Players", players.length],
+    ["Total won", fmt(players.reduce((a, x) => a + x.total_won_cents, 0))],
+    ["Completed withdrawals", done.length],
+    ["Withdrawn total", fmt(done.reduce((a, x) => a + x.amount_cents, 0))]
+  ].map(([k, v]) => `<div class="stat"><small>${k}</small><b>${v}</b></div>`).join("");
+  draw();
+}
+
+function tab(v) {
+  view = v;
+  $("tP").classList.toggle("off", v !== "players");
+  $("tW").classList.toggle("off", v !== "tx");
+  draw();
+}
+
+function draw() {
+  const q = $("q").value.toLowerCase();
+  const hit = r => !q || (r.nickname || "").toLowerCase().includes(q) || (r.email || "").toLowerCase().includes(q);
+  if (view === "players") {
+    $("tbl").innerHTML = `<tr><th>Nickname</th><th>Email</th><th>Purpose</th><th>Spins</th><th>Won</th><th>Balance</th><th>Joined</th></tr>` +
+      players.filter(hit).map(r => `<tr><td>${esc(r.nickname)}</td><td>${esc(r.email)}</td><td style="white-space:normal;min-width:180px">${esc(r.purpose)}</td><td>${r.spins_used}/3</td><td>${fmt(r.total_won_cents)}</td><td>${fmt(r.balance_cents)}</td><td>${dt(r.created_at)}</td></tr>`).join("");
+  } else {
+    $("tbl").innerHTML = `<tr><th>Nickname</th><th>Email</th><th>Method</th><th>Amount</th><th>Status</th><th>Requested</th><th>Completed</th></tr>` +
+      txs.filter(hit).map(r => `<tr><td>${esc(r.nickname)}</td><td>${esc(r.email)}</td><td>${esc(r.method)}</td><td>${fmt(r.amount_cents)}</td><td><span class="pill ${r.status}">${r.status}</span></td><td>${dt(r.created_at)}</td><td>${dt(r.completed_at)}</td></tr>`).join("");
+  }
+}
+
+db.auth.getSession().then(({ data: { session } }) => { if (session && !session.user.is_anonymous) start(); });
+</script>
+</body>
+</html>
